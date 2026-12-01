@@ -1,0 +1,53 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--void);
+  color: var(--ivory);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* While the entrance animation plays, the visitor cannot scroll yet. */
+html.is-locked {
+  overflow: hidden;
+}
+
+body {
+  background: var(--void);
+  font-family: var(--sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--ivory);
+  color: var(--void);
+}
+
+/* Shared "label" style for all small sans-serif wayfinding text */
+.label,
+.hud,
+.entrance__eyebrow,
+.scroll-cue,
+.object__index,
+.letters__index,
+.time__index,
+.never__index,
+.book__index,
+.memory__index,
+.lost__index,
+.paths__index,
+.water__index,
+.placard {
+  font-family: var(--sans);
+  font-size: var(--label-size);
+  font-weight: 400;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+}

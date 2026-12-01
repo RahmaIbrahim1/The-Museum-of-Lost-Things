@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en" class="is-locked">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Museum of Lost Things</title>
+    <meta
+      name="description"
+      content="A collection of things that no longer exist, but somehow remain."
+    />
+    <meta name="theme-color" content="#050505" />
+
+    <!-- Runs before anything else: always begin the visit at the entrance,
+         instead of letting the browser restore an old scroll position. -->
+    <script>
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    </script>
+
+    <!-- Typography: an elegant serif for emotion, a quiet sans for wayfinding -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter+Tight:wght@400;500&family=La+Belle+Aurore&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- The single WebGL canvas. Every 3D room is drawn here. -->
+    <canvas class="webgl" aria-hidden="true"></canvas>
+
+    <!-- Film layers that sit above the 3D world -->
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="veil" aria-hidden="true"></div>
+
+    <!-- Minimal wayfinding -->
+    <header class="hud">
+      <span class="hud__name">The Museum of Lost Things</span>
+      <span class="hud__room"
+        ><span class="hud__num">01</span><span class="hud__room-name">The Entrance</span></span
+      >
+    </header>
+
+    <main class="story">
+      <!-- 01 — THE ENTRANCE ------------------------------------------------ -->
+      <section
+        class="chapter chapter--entrance"
+        data-chapter="entrance"
+        data-room="01"
+        data-room-name="The Entrance"
+      >
+        <div class="entrance__sticky">
+          <div class="entrance">
+            <div class="entrance__eyebrow-wrap">
+              <p class="entrance__eyebrow">A permanent collection</p>
+            </div>
+
+            <h1 class="entrance__title">
+              <span class="line">The Museum</span>
+              <span class="line">of Lost Things</span>
+            </h1>
+
+            <div class="entrance__subtitle-wrap">
+              <p class="entrance__subtitle">
+                A collection of things that no longer exist, but somehow remain.
+              </p>
+            </div>
+          </div>
+
+          <div class="scroll-cue-wrap">
+            <div class="scroll-cue">
+              <span>Scroll to enter</span>
+              <i class="scroll-cue__line"></i>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 — THE FORGOTTEN OBJECT ---------------------------------------- -->
+      <section
+        class="chapter chapter--object"
+        data-chapter="object"
+        data-room="02"
+        data-room-name="The Forgotten Object"
+      >
+        <div class="object__sticky">
+          <div class="object__copy">
+            <p class="object__index">02 — The Forgotten Object</p>
+            <h2 class="statement">
+              <span class="statement__line"><span>Every object carries something</span></span>
+              <span class="statement__line"><span>that cannot be seen.</span></span>
+            </h2>
+          </div>
+
+          <!-- A museum label, as you'd find beside a real exhibit -->
+          <aside class="placard" aria-label="Exhibit label">
+            <span class="placard__no">Exhibit 001</span>
+            <span class="placard__title">Photograph in a carved oval frame</span>
+            <span class="placard__meta">Owner unknown · Never claimed</span>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 03 — THE ROOM OF LETTERS ------------------------------------------ -->
+      <section
+        class="chapter chapter--letters"
+        data-chapter="letters"
+        data-room="03"
+        data-room-name="The Room of Letters"
+      >
+        <div class="letters__sticky">
+          <div class="letters__copy">
+            <p class="letters__index">03 — The Room of Letters</p>
+            <h2 class="statement">
+              <span class="statement__line"><span>Things we wrote.</span></span>
+              <span class="statement__line"><span>Things we never sent.</span></span>
+            </h2>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 — THE ROOM OF TIME --------------------------------------------- -->
+      <section
+        class="chapter chapter--time"
+        data-chapter="time"
+        data-room="04"
+        data-room-name="The Room of Time"
+      >
+        <div class="time__sticky">
+          <div class="time__copy">
+            <p class="time__index">04 — The Room of Time</p>
+            <h2 class="statement" aria-label="We thought we had more time.">
+              <span class="statement__line" aria-hidden="true"><span>We thought</span></span>
+              <span class="statement__line" aria-hidden="true"><span>we had more time.</span></span>
+            </h2>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 — THE THINGS WE NEVER SAID -------------------------------------- -->
+      <section
+        class="chapter chapter--never"
+        data-chapter="never"
+        data-room="05"
+        data-room-name="The Things We Never Said"
+      >
+        <div class="never__sticky">
+          <div class="never__copy">
+            <p class="never__index">05 — The Things We Never Said</p>
+            <h2 class="statement">
+              <span class="statement__line"><span>The things</span></span>
+              <span class="statement__line"><span>we never said.</span></span>
+            </h2>
+          </div>
+          <!-- Exhibit labels are created and positioned by neverSaidScene.js -->
+          <div class="never__labels" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 06 — UNFINISHED STORIES ----------------------------------------------- -->
+      <section
+        class="chapter chapter--book"
+        data-chapter="book"
+        data-room="06"
+        data-room-name="Unfinished Stories"
+      >
+        <div class="book__sticky">
+          <div class="book__copy">
+            <p class="book__index">06 — Unfinished Stories</p>
+            <h2 class="statement">
+              <span class="statement__line"><span>Stories we started.</span></span>
+              <span class="statement__line"><span>Endings we never wrote.</span></span>
+            </h2>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 — FORGOTTEN MEMORIES ---------------------------------------------- -->
+      <section
+        class="chapter chapter--memory"
+        data-chapter="memory"
+        data-room="07"
+        data-room-name="Forgotten Memories"
+      >
+        <div class="memory__sticky">
+          <div class="memory__copy">
+            <p class="memory__index">07 — Forgotten Memories</p>
+            <h2 class="statement">
+              <span class="statement__line"><span>We remember them</span></span>
+              <span class="statement__line"><span>a little less each year.</span></span>
+            </h2>
+            <p class="memory__hint">
+              <span class="memory__hint--pointer">Move to remember</span>
+              <span class="memory__hint--touch">Touch to remember</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 — LOST PROPERTY -------------------------------------------------- -->
+      <section
+        class="chapter chapter--lost"
+        data-chapter="lost"
+        data-room="08"
+        data-room-name="Lost Property"
+      >
+        <div class="lost__sticky">
+          <div class="lost__copy">
+            <p class="lost__index">08 — Lost Property</p>
+            <h2 class="statement">
+              <span class="statement__line"><span>Everything that was lost</span></span>
+              <span class="statement__line"><span>is kept somewhere.</span></span>
+            </h2>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09 — PATHS NOT TAKEN ------------------------------------------------ -->
+      <section
+        class="chapter chapter--paths"
+        data-chapter="paths"
+        data-room="09"
+        data-room-name="Paths Not Taken"
+      >
+        <div class="paths__sticky">
+          <div class="paths__copy">
+            <p class="paths__index">09 — Paths Not Taken</p>
+            <h2 class="statement">
+              <span class="statement__line"><span>Every road we didn't take</span></span>
+              <span class="statement__line"><span>still goes somewhere.</span></span>
+            </h2>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 — LETTING GO ------------------------------------------------------ -->
+      <section
+        class="chapter chapter--water"
+        data-chapter="water"
+        data-room="10"
+        data-room-name="Letting Go"
+      >
+        <div class="water__sticky">
+          <div class="water__copy">
+            <p class="water__index">10 — Letting Go</p>
+            <h2 class="statement">
+              <span class="statement__line"><span>Some things we let go</span></span>
+              <span class="statement__line"><span>on purpose.</span></span>
+            </h2>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11 — THE EXIT -------------------------------------------------------- -->
+      <section class="chapter chapter--exit" data-chapter="exit" data-room="11" data-room-name="The Exit">
+        <div class="exit__sticky">
+          <div class="exit__stage">
+            <div class="exit__copy">
+              <h2 class="statement">
+                <span class="statement__line"><span>Some things are lost.</span></span>
+                <span class="statement__line"><span>Some things are left behind.</span></span>
+              </h2>
+            </div>
+
+            <div class="exit__closed">
+              <p class="exit__closed-title">The museum is closed.</p>
+              <button class="restart" type="button">
+                <span>Enter again</span>
+                <i class="restart__line" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

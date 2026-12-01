@@ -1,0 +1,20 @@
+/* Design tokens: one place to change the whole mood of the museum. */
+:root {
+  /* Palette — deep black, charcoal, warm ivory, muted gray, a whisper of warmth */
+  --void: #050505;
+  --charcoal: #121211;
+  --ivory: #ece6da;
+  --ivory-dim: rgba(236, 230, 218, 0.62);
+  --ivory-faint: rgba(236, 230, 218, 0.22);
+  --gray: #8b8880;
+  --warm: #d8b48a;
+
+  /* Type */
+  --serif: 'Cormorant Garamond', 'Times New Roman', serif;
+  --sans: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --label-size: 10px;
+  --label-tracking: 0.42em;
+
+  /* Space */
+  --gutter: clamp(16px, 4vw, 48px);
+}

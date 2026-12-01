@@ -1,0 +1,40 @@
+/* 06 — Unfinished Stories
+   800vh: a long read. The book fills the centre; words sit at the bottom. */
+
+.chapter--book {
+  height: 800vh;
+}
+
+.book__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  padding: 0 var(--gutter) clamp(2.5rem, 9svh, 5.5rem);
+  overflow: hidden;
+  text-align: center;
+}
+
+/* Both statements share one place on screen, one after the other. */
+.book__copy {
+  display: grid;
+  justify-items: center;
+}
+
+.book__index {
+  color: var(--warm);
+  margin-bottom: clamp(1rem, 2.5vh, 1.6rem);
+}
+
+.book__copy .statement {
+  display: grid;
+  font-size: clamp(1.7rem, 3.4vw, 3.3rem);
+  text-shadow: 0 0 26px rgba(0, 0, 0, 0.9);
+}
+
+.book__copy .statement__line {
+  grid-area: 1 / 1;
+}

@@ -1,0 +1,111 @@
+/* 06 — The Exit
+   The last section on the page: its end is the end of the visit. */
+
+.chapter--exit {
+  height: 1000vh; /* the walk in, the finale, and the close */
+}
+
+.exit__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 0 var(--gutter);
+  overflow: hidden;
+  text-align: center;
+}
+
+/* Everything sits in one grid cell, so the words and the closed sign
+   occupy the same place on screen, one after the other. */
+.exit__stage {
+  display: grid;
+  place-items: center;
+}
+
+.exit__stage > * {
+  grid-area: 1 / 1;
+}
+
+.exit__copy .statement {
+  font-size: clamp(2rem, 4.6vw, 4.6rem);
+  text-shadow: 0 0 30px rgba(0, 0, 0, 0.85);
+}
+
+.exit__closed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(2.5rem, 7vh, 4.5rem);
+}
+
+/* Same voice as the entrance title, quieter. */
+.exit__closed-title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.4rem, 4vw, 3.6rem);
+  letter-spacing: 0.16em;
+  margin-right: -0.16em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  white-space: nowrap;
+}
+
+.exit__closed-title .char-wrap,
+.exit__closed-title .char {
+  display: inline-block;
+}
+
+/* The restart: a label and a thin line that grows on hover. */
+.restart {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--ivory-dim);
+  font-family: var(--sans);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  transition: color 0.6s ease;
+}
+
+.restart__line {
+  display: block;
+  width: 36px;
+  height: 1px;
+  background: var(--ivory-faint);
+  transition: width 0.9s cubic-bezier(0.65, 0, 0.25, 1), background 0.6s ease;
+}
+
+.restart:hover,
+.restart:focus-visible {
+  color: var(--ivory);
+}
+
+.restart:hover .restart__line,
+.restart:focus-visible .restart__line {
+  width: 110px;
+  background: var(--warm);
+}
+
+.restart:focus-visible {
+  outline: 1px solid var(--ivory-faint);
+  outline-offset: 6px;
+}
+
+.restart:disabled {
+  cursor: default;
+}
+
+@media (max-width: 640px) {
+  .exit__closed-title {
+    letter-spacing: 0.1em;
+    margin-right: -0.1em;
+  }
+}

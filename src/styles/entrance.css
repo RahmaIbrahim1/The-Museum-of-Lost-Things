@@ -1,0 +1,117 @@
+/* 01 — The Entrance
+   The section is 300vh tall. Its inner block is "sticky", so it stays on
+   screen while the visitor scrolls through those 300vh — that scroll distance
+   is what drives the cinematic transition. */
+
+.chapter--entrance {
+  height: 300vh;
+}
+
+.entrance__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.entrance {
+  text-align: center;
+  padding: 0 var(--gutter);
+}
+
+.entrance__eyebrow {
+  color: var(--gray);
+  margin-bottom: clamp(1.75rem, 4vh, 3rem);
+}
+
+.entrance__title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.75rem, 7.2vw, 8rem);
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  /* compensates for the trailing letter-spacing so lines stay optically centred */
+  margin-right: -0.12em;
+}
+
+.entrance__title .line {
+  display: block;
+  white-space: nowrap;
+  perspective: 700px; /* gives each letter real depth when it flies toward us */
+}
+
+.entrance__title .line + .line {
+  margin-top: 0.08em;
+}
+
+/* Two nested spans per letter:
+   .char-wrap is moved by the scroll animation,
+   .char is moved by the intro animation — so they never fight. */
+.char-wrap,
+.char {
+  display: inline-block;
+}
+
+.char-wrap {
+  will-change: transform, opacity, filter;
+}
+
+.entrance__subtitle {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.05rem, 1.55vw, 1.45rem);
+  line-height: 1.5;
+  color: var(--ivory-dim);
+  max-width: 30ch;
+  margin: clamp(2rem, 5vh, 3.25rem) auto 0;
+}
+
+.word {
+  display: inline-block;
+}
+
+/* Scroll cue: a label and a thin line that draws itself downward, forever */
+.scroll-cue-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--gutter) + 4px);
+  display: flex;
+  justify-content: center;
+}
+
+.scroll-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: var(--ivory-dim);
+  margin-right: calc(var(--label-tracking) * -1);
+}
+
+.scroll-cue__line {
+  display: block;
+  width: 1px;
+  height: 56px;
+  background: linear-gradient(to bottom, transparent, var(--ivory));
+  animation: cue-draw 2.8s cubic-bezier(0.65, 0, 0.25, 1) infinite;
+}
+
+@keyframes cue-draw {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  45%  { transform: scaleY(1); transform-origin: top; }
+  55%  { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue__line {
+    animation: none;
+  }
+}

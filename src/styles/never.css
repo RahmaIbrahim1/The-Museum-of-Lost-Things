@@ -1,0 +1,70 @@
+/* 05 — The Things We Never Said
+   600vh: a slow walk past five objects, each with a label that follows it. */
+
+.chapter--never {
+  height: 600vh;
+}
+
+.never__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 0 var(--gutter);
+  overflow: hidden;
+  text-align: center;
+}
+
+.never__index {
+  color: var(--warm);
+  margin-bottom: clamp(1.25rem, 3vh, 2rem);
+}
+
+.never__copy .statement {
+  font-size: clamp(2.1rem, 5vw, 5.2rem);
+}
+
+/* Labels are positioned every frame by neverSaidScene.js (3D → screen). */
+.never__labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.exhibit-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  max-width: 260px;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.exhibit-label__no {
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--warm);
+}
+
+.exhibit-label__words {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.2rem, 1.8vw, 1.65rem);
+  line-height: 1.25;
+  color: var(--ivory);
+  text-shadow: 0 0 18px rgba(0, 0, 0, 0.9);
+}
+
+@media (max-width: 767px) {
+  .exhibit-label {
+    max-width: 70vw;
+  }
+}

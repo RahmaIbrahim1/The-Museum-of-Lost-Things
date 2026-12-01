@@ -1,0 +1,29 @@
+/* 10 — Letting Go
+   700vh. The water fills the lower screen; words float at the top. */
+
+.chapter--water {
+  height: 700vh;
+}
+
+.water__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  align-items: start;
+  justify-items: center;
+  padding: clamp(6rem, 18svh, 10rem) var(--gutter) 0;
+  overflow: hidden;
+  text-align: center;
+}
+
+.water__index {
+  color: var(--warm);
+  margin-bottom: clamp(1rem, 2.5vh, 1.6rem);
+}
+
+.water__copy .statement {
+  font-size: clamp(1.7rem, 3.6vw, 3.5rem);
+  text-shadow: 0 0 28px rgba(0, 0, 0, 0.95);
+}

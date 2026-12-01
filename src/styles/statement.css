@@ -1,0 +1,30 @@
+/* The museum's emotional statements — reused by every room.
+   Each line is a mask (overflow: hidden) whose inner span slides into view. */
+
+.statement {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.85rem, 3.9vw, 4.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.005em;
+  color: var(--ivory);
+}
+
+.statement__line {
+  display: block;
+  overflow: hidden;
+  /* room for descenders (g, y) inside the mask */
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.statement__line > span {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Second line in italic — the quieter half of the thought */
+.statement__line + .statement__line > span {
+  font-style: italic;
+  color: var(--ivory-dim);
+}

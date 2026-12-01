@@ -1,0 +1,52 @@
+/* 07 — Forgotten Memories
+   600vh. The photograph fills the middle; words and the hint sit below it. */
+
+.chapter--memory {
+  height: 600vh;
+}
+
+.memory__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  padding: 0 var(--gutter) clamp(2.5rem, 8svh, 5rem);
+  overflow: hidden;
+  text-align: center;
+}
+
+.memory__index {
+  color: var(--warm);
+  margin-bottom: clamp(1rem, 2.5vh, 1.6rem);
+}
+
+.memory__copy .statement {
+  font-size: clamp(1.7rem, 3.4vw, 3.3rem);
+  text-shadow: 0 0 26px rgba(0, 0, 0, 0.9);
+}
+
+.memory__hint {
+  margin-top: clamp(1.25rem, 3vh, 2rem);
+  font-family: var(--sans);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+/* Say "touch" on touch screens, "move" everywhere else. */
+.memory__hint--touch {
+  display: none;
+}
+
+@media (hover: none) {
+  .memory__hint--pointer {
+    display: none;
+  }
+  .memory__hint--touch {
+    display: inline;
+  }
+}

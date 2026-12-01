@@ -1,0 +1,45 @@
+/* 04 — The Room of Time
+   500vh: approach, circle the clock, watch it come apart. */
+
+.chapter--time {
+  height: 500vh;
+}
+
+.time__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: 0 var(--gutter);
+  overflow: hidden;
+}
+
+.time__copy {
+  max-width: min(38vw, 560px);
+  margin-left: clamp(0px, 4vw, 72px);
+}
+
+.time__index {
+  color: var(--warm);
+  margin-bottom: clamp(1.25rem, 3vh, 2rem);
+}
+
+.time__copy .statement {
+  text-shadow: 0 0 24px rgba(0, 0, 0, 0.8);
+}
+
+/* Phones: clock above, words beneath */
+@media (max-width: 767px) {
+  .time__sticky {
+    align-items: end;
+    padding-bottom: 12svh;
+    text-align: center;
+  }
+
+  .time__copy {
+    max-width: none;
+    margin: 0;
+  }
+}
