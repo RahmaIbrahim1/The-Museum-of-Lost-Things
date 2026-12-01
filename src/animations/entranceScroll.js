@@ -1,4 +1,5 @@
 import gsap from 'gsap';
+import { SCRUB } from '../config/motion.js';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SHOTS } from '../config/shots.js';
 import { cameraMove } from './camera.js';
@@ -7,7 +8,7 @@ import { cameraMove } from './camera.js';
  * The cinematic transition out of the entrance — driven by SCROLL.
  *
  * `scrub` links the timeline's playhead to the scrollbar: scrolling down
- * plays it forward, scrolling up rewinds it. `scrub: 1.4` adds 1.4s of
+ * plays it forward, scrolling up rewinds it. `scrub` (config/motion.js) adds a little
  * smoothing, so the motion glides even on a jerky mouse wheel.
  *
  * Timeline length is 1 unit, so positions read like percentages of the
@@ -29,7 +30,7 @@ export function createEntranceScroll({ dom, scene, director }) {
       trigger: dom.section,
       start: 'top top',
       end: 'bottom bottom',
-      scrub: 1.4,
+      scrub: SCRUB, // shared — see config/motion.js
       invalidateOnRefresh: true, // recompute spreadX after a resize
     },
   });

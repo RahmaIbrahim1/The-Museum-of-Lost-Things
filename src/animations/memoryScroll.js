@@ -1,4 +1,5 @@
 import gsap from 'gsap';
+import { SCRUB } from '../config/motion.js';
 import { SHOTS } from '../config/shots.js';
 import { cameraMove } from './camera.js';
 import { revealLines, hideLines, fadeIn, fadeOut } from './reveal.js';
@@ -24,7 +25,7 @@ export function createMemoryScroll({ dom, memory, director }) {
       trigger: dom.section,
       start: 'top top',
       end: 'bottom bottom',
-      scrub: 1.8,
+      scrub: SCRUB, // shared — see config/motion.js
       invalidateOnRefresh: true,
     },
   });

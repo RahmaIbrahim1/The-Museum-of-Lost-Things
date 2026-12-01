@@ -3,6 +3,7 @@ import './styles/main.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
+import { createSmoothScroll } from './core/smoothScroll.js';
 import { createStage } from './core/stage.js';
 import { createCameraDirector } from './core/cameraDirector.js';
 import { createEntranceScene } from './scenes/entranceScene.js';
@@ -81,6 +82,8 @@ function getObjectDom() {
 }
 
 async function init() {
+  // 0. Smooth scrolling first, so the scroll lock below can pause it.
+  const lenis = createSmoothScroll();
   resetScrollPosition();
   lockScroll();
 
@@ -105,7 +108,7 @@ async function init() {
   if (import.meta.env.DEV) {
     window.__museum = {
       stage, entrance, object, letters, time, neverSaid, book, memory, lost, paths, water, exit, finale,
-      gsap, ScrollTrigger,
+      gsap, ScrollTrigger, lenis,
     };
   }
 

@@ -1,4 +1,5 @@
 import gsap from 'gsap';
+import { SCRUB } from '../config/motion.js';
 import { SHOTS, timeOrbitPose, timeCloseRadius, TIME_ORBIT_END } from '../config/shots.js';
 import { TIME_ROOM } from '../config/world.js';
 import { revealLines, hideLines, fadeIn, fadeOut } from './reveal.js';
@@ -53,7 +54,7 @@ export function createTimeScroll({ dom, time, director }) {
       trigger: dom.section,
       start: 'top top',
       end: 'bottom bottom',
-      scrub: 1.6,
+      scrub: SCRUB, // shared — see config/motion.js
       invalidateOnRefresh: true,
     },
   });
